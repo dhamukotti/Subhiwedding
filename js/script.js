@@ -15,7 +15,7 @@ $(document).on('click', function () {
 
 
 // Set the date we're counting down to
-var countDownDate = new Date("dec 04, 2073 19:00:00").getTime();
+var countDownDate = new Date("jun 7, 2026 06:00:00").getTime();
 
 // Update the count down every 1 second
 var x = setInterval(function () {
@@ -27,11 +27,14 @@ var x = setInterval(function () {
     var distance = countDownDate - now;
 
     // Time calculations for days, hours, minutes and seconds
-    var days = Math.floor(distance / (1000 * 60 * 60 * 24));
-    var hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-    var minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+    // var days = Math.floor(distance / (1000 * 60 * 60 * 24));
+    // var hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    // var minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+    // var seconds = Math.floor((distance % (1000 * 60)) / 1000);
+  var days = Math.floor(distance / (1000 * 60 * 60 * 24));
+    var hours = Math.floor(distance / (1000 * 60 * 60));
+    var minutes = Math.floor(distance / (1000 * 60));
     var seconds = Math.floor((distance % (1000 * 60)) / 1000);
-
     // Output the result in an element with id="demo"
     document.getElementById("time").innerHTML = "<div class='container'><div class='days block'>" + days + "<br>Days</div>" + "<div class='hours block'>" + hours + "<br>Hours</div>" + "<div class='minutes block'>" + minutes + "<br>Minutes</div>" + "<div class='seconds block'>" + seconds + "<br>Seconds</div></div>";
 
@@ -43,7 +46,30 @@ var x = setInterval(function () {
 }, 1000);
 
 
-
+ window.addEventListener('load', function() {
+      const audio = document.getElementById('my_audio');
+      
+      // Try to play (will likely be blocked by browser)
+      const playPromise = audio.play();
+      
+      if (playPromise !== undefined) {
+         playPromise.catch(error => {
+            // Autoplay was prevented
+            // Play on ANY user interaction (click, touch, scroll, keypress)
+            const playOnInteraction = () => {
+               audio.play();
+               // Remove all listeners after first play
+               document.removeEventListener('click', playOnInteraction);
+               document.removeEventListener('touchstart', playOnInteraction);
+               document.removeEventListener('keydown', playOnInteraction);
+            };
+            
+            document.addEventListener('click', playOnInteraction);
+            document.addEventListener('touchstart', playOnInteraction);
+            document.addEventListener('keydown', playOnInteraction);
+         });
+      }
+   });
 
 
 
